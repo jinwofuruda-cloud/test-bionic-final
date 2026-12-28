@@ -141,7 +141,7 @@ jobs:
           fetch-depth: 1
 
       - name: Download & extract Stage 0 Base .deb packages (${{ matrix.arch }})
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: debs-base-${{ matrix.arch }}
           path: /tmp/base-debs
@@ -204,7 +204,7 @@ jobs:
           sudo apt-get install -y -qq dpkg-dev apt-utils patchelf jq tar gzip xz-utils
 
       - name: Download & merge all .deb artifacts (Stage 0 + Stage 1)
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: debs-*
           path: /tmp/all-debs
